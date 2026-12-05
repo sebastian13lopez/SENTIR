@@ -1,0 +1,241 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "identidad": {
+      "root": "servicios/identidad/",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
+    },
+    "ubicacion": {
+      "root": "servicios/ubicacion/",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
+    },
+    "emergencias": {
+      "root": "servicios/emergencias/",
+      "framework": "fastapi",
+      "entrypoint": "main:app",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "ubicacion",
+          "format": "url",
+          "env": "UBICACION_URL"
+        }
+      ]
+    },
+    "analisis": {
+      "root": "servicios/analisis/",
+      "framework": "fastapi",
+      "entrypoint": "main:app",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "emergencias",
+          "format": "url",
+          "env": "EMERGENCIAS_URL"
+        },
+        {
+          "type": "service",
+          "service": "ubicacion",
+          "format": "url",
+          "env": "UBICACION_URL"
+        },
+        {
+          "type": "service",
+          "service": "reportes",
+          "format": "url",
+          "env": "REPORTES_URL"
+        }
+      ]
+    },
+    "reportes": {
+      "root": "servicios/reportes/",
+      "framework": "fastapi",
+      "entrypoint": "main:app",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "emergencias",
+          "format": "url",
+          "env": "EMERGENCIAS_URL"
+        },
+        {
+          "type": "service",
+          "service": "ubicacion",
+          "format": "url",
+          "env": "UBICACION_URL"
+        }
+      ]
+    },
+    "portal": {
+      "root": "servicios/portal/",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/auth/login",
+      "destination": {
+        "service": "identidad"
+      }
+    },
+    {
+      "source": "/gravedad/criterios",
+      "destination": {
+        "service": "ubicacion"
+      }
+    },
+    {
+      "source": "/emergencias/:id/resumen",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/emergencias",
+      "destination": {
+        "service": "emergencias"
+      }
+    },
+    {
+      "source": "/emergencias/(.*)",
+      "destination": {
+        "service": "emergencias"
+      }
+    },
+    {
+      "source": "/inicio",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/zonas",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/zonas/:id",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/reportes",
+      "destination": {
+        "service": "reportes"
+      }
+    },
+    {
+      "source": "/reportes/(.*)",
+      "destination": {
+        "service": "reportes"
+      }
+    },
+    {
+      "source": "/docs/identidad",
+      "destination": {
+        "service": "identidad"
+      }
+    },
+    {
+      "source": "/openapi/identidad.json",
+      "destination": {
+        "service": "identidad"
+      }
+    },
+    {
+      "source": "/salud/identidad",
+      "destination": {
+        "service": "identidad"
+      }
+    },
+    {
+      "source": "/docs/ubicacion",
+      "destination": {
+        "service": "ubicacion"
+      }
+    },
+    {
+      "source": "/openapi/ubicacion.json",
+      "destination": {
+        "service": "ubicacion"
+      }
+    },
+    {
+      "source": "/salud/ubicacion",
+      "destination": {
+        "service": "ubicacion"
+      }
+    },
+    {
+      "source": "/docs/emergencias",
+      "destination": {
+        "service": "emergencias"
+      }
+    },
+    {
+      "source": "/openapi/emergencias.json",
+      "destination": {
+        "service": "emergencias"
+      }
+    },
+    {
+      "source": "/salud/emergencias",
+      "destination": {
+        "service": "emergencias"
+      }
+    },
+    {
+      "source": "/docs/analisis",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/openapi/analisis.json",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/salud/analisis",
+      "destination": {
+        "service": "analisis"
+      }
+    },
+    {
+      "source": "/docs/reportes",
+      "destination": {
+        "service": "reportes"
+      }
+    },
+    {
+      "source": "/openapi/reportes.json",
+      "destination": {
+        "service": "reportes"
+      }
+    },
+    {
+      "source": "/salud/reportes",
+      "destination": {
+        "service": "reportes"
+      }
+    },
+    {
+      "source": "/docs",
+      "destination": {
+        "service": "portal"
+      }
+    },
+    {
+      "source": "/",
+      "destination": {
+        "service": "portal"
+      }
+    }
+  ]
+}
