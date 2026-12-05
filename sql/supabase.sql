@@ -133,4 +133,12 @@ select setval('emergencias.emergencias_id_seq',
 select setval('ubicacion.zonas_id_seq',
               greatest((select max(id) from ubicacion.zonas), (select last_value from ubicacion.zonas_id_seq)));
 
+-- RLS sin políticas: las llaves públicas de Supabase no pueden leer las tablas.
+-- Los servicios se conectan como dueño de las tablas, así que no les afecta.
+alter table identidad.usuarios        enable row level security;
+alter table emergencias.emergencias   enable row level security;
+alter table ubicacion.ubicaciones     enable row level security;
+alter table ubicacion.zonas           enable row level security;
+alter table reportes.reportes         enable row level security;
+
 commit;

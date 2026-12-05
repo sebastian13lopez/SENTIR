@@ -7,6 +7,8 @@ FastAPI · Pydantic · PostgreSQL (Supabase) · Vercel Services.
 Marcos Castellanos Sánchez (0192059) · Ismael Duván Miranda (0192037)
 **Docente:** Ing. Didier Fernando Guerrero Sumalave
 
+**Producción:** https://sentir-tawny.vercel.app · Documentación: https://sentir-tawny.vercel.app/docs
+
 ## Servicios
 
 | Servicio | Rutas públicas | Esquema propio | Consume |
